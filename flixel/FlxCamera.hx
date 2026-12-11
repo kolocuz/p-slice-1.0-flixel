@@ -1134,10 +1134,28 @@ class FlxCamera extends FlxBasic
 		updateFlash(elapsed);
 		updateFade(elapsed);
 
-		flashSprite.filters = filtersEnabled ? filters : null;
+		applyFiltersToFlashSprite();
 
 		updateFlashSpritePosition();
 		updateShake(elapsed);
+	}
+
+	// Last state applied to flashSprite; assigning filters every frame forces openfl to rebuild filter caches
+	@:noCompletion var _appliedFiltersEnabled:Bool = false;
+	@:noCompletion var _appliedFilters:Null<Array<BitmapFilter>> = null;
+
+	/**
+	 * Applies `filters` to the internal flash sprite, but only when the config actually changed.
+	 * Re-assigning the same array every frame is pure overhead: openfl re-validates filters on each set.
+	 */
+	public function applyFiltersToFlashSprite():Void
+	{
+		if (filtersEnabled == _appliedFiltersEnabled && (!filtersEnabled || filters == _appliedFilters))
+			return;
+
+		_appliedFiltersEnabled = filtersEnabled;
+		_appliedFilters = filtersEnabled ? filters : null;
+		flashSprite.filters = _appliedFilters;
 	}
 
 	/**
