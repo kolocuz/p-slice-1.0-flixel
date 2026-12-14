@@ -46,8 +46,8 @@
 	</section>
 
 	<section if="${lime >= 8.2.0}">
-		<config:android>
-			<application android:appCategory="game" />
-		</config:android>
+    	<config:android>
+        	<application android:appCategory="game" />
+    	</config:android>
 	</section>
 </project>
