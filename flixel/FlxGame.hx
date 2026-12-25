@@ -145,6 +145,10 @@ class FlxGame extends Sprite
 	 */
 	var _filters:Array<BitmapFilter>;
 
+	// Last state applied to `filters`; assigning filters every frame forces openfl to rebuild filter caches
+	@:noCompletion var _appliedFiltersEnabled:Bool = false;
+	@:noCompletion var _appliedFilters:Null<Array<BitmapFilter>> = null;
+
 	#if FLX_FOCUS_LOST_SCREEN
 	/**
 	 * The "focus lost" screen.
@@ -280,6 +284,20 @@ class FlxGame extends Sprite
 	public function setFilters(filters:Array<BitmapFilter>):Void
 	{
 		_filters = filters;
+	}
+
+	/**
+	 * Applies `_filters` to the game's display object, but only when the config actually changed.
+	 * Re-assigning the same array every frame is pure overhead: openfl re-validates filters on each set.
+	 */
+	public function applyFilters():Void
+	{
+		if (filtersEnabled == _appliedFiltersEnabled && (!filtersEnabled || _filters == _appliedFilters))
+			return;
+
+		_appliedFiltersEnabled = filtersEnabled;
+		_appliedFilters = filtersEnabled ? _filters : null;
+		filters = _appliedFilters;
 	}
 
 	/**
@@ -709,7 +727,7 @@ class FlxGame extends Sprite
 		}
 		#end
 
-		filters = filtersEnabled ? _filters : null;
+		applyFilters();
 	}
 
 	function updateElapsed():Void
