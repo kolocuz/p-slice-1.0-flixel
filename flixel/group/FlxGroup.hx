@@ -323,16 +323,21 @@ class FlxTypedGroup<T:FlxBasic> extends FlxBasic
 			if (length < maxSize)
 				return createObject();
 			
-			// get the next member if at capacity
-			final basic = members[_marker++];
-
-			if (_marker >= maxSize)
-				_marker = 0;
+			// get the next member if at capacity, skipping any null slots
+			var basic:T = null;
+			var attempts:Int = 0;
+			while (basic == null && attempts < maxSize)
+			{
+				basic = members[_marker++];
+				if (_marker >= maxSize) _marker = 0;
+				attempts++;
+			}
+			if (basic == null) return createObject();
 
 			if (revive)
 				basic.revive();
 
-			return cast basic;
+			return basic;
 		}
 		
 		// grow-style recycling - grab a basic with exists == false or create a new one

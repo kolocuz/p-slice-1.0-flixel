@@ -150,14 +150,14 @@ class FlxParticle extends FlxSprite implements IFlxParticle
 		if (age < lifespan)
 			age += elapsed;
 
-		if (age >= lifespan && lifespan != 0)
+		if (lifespan > 0 && age >= lifespan)
 		{
 			kill();
 		}
 		else
 		{
-			_delta = elapsed / lifespan;
-			percent = age / lifespan;
+			_delta = lifespan > 0 ? elapsed / lifespan : 0;
+			percent = lifespan > 0 ? age / lifespan : 0;
 
 			if (velocityRange.active)
 			{

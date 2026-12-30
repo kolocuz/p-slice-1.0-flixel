@@ -1106,10 +1106,15 @@ class FlxCamera extends FlxBasic
 			_helperPoint = null;
 		}
 
+		_point = null;
+		_scrollTarget = null;
+		_flashOffset = null;
+		followLead = null;
+		_lastTargetPosition = null;
 		_bounds = null;
-		scroll = FlxDestroyUtil.put(scroll);
-		targetOffset = FlxDestroyUtil.put(targetOffset);
-		deadzone = FlxDestroyUtil.put(deadzone);
+		scroll = null;
+		targetOffset = null;
+		deadzone = null;
 
 		target = null;
 		flashSprite = null;

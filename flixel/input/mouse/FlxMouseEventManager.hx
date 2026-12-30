@@ -294,13 +294,16 @@ class FlxMouseEventManager extends FlxBasic
 	 */
 	public function remove<T:FlxObject>(object:T):T
 	{
-		for (event in _list)
+		var i:Int = _list.length - 1;
+		while (i >= 0)
 		{
-			if (event.object == object)
+			var event = _list[i];
+			if (event != null && event.object == object)
 			{
 				event.destroy();
 				_list.remove(event);
 			}
+			i--;
 		}
 		return object;
 	}
@@ -312,9 +315,12 @@ class FlxMouseEventManager extends FlxBasic
 	{
 		if (_list != null)
 		{
-			for (event in _list)
+			var i:Int = _list.length - 1;
+			while (i >= 0)
 			{
-				event.destroy();
+				var event = _list[i];
+				if (event != null) event.destroy();
+				i--;
 			}
 		}
 

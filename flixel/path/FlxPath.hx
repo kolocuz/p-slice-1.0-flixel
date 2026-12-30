@@ -499,7 +499,7 @@ class FlxPath extends FlxBasePath
 	function onEnd():Void
 	{
 		active = false;
-		if (_wasObjectImmovable != null)
+		if (_wasObjectImmovable != null && object != null)
 			object.immovable = _wasObjectImmovable;
 		
 		_wasObjectImmovable = null;

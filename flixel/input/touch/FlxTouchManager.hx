@@ -55,6 +55,12 @@ class FlxTouchManager implements IFlxInputManager
 	@:noCompletion
 	public function destroy():Void
 	{
+		if (Lib.current != null && Lib.current.stage != null)
+		{
+			Lib.current.stage.removeEventListener(TouchEvent.TOUCH_BEGIN, handleTouchBegin);
+			Lib.current.stage.removeEventListener(TouchEvent.TOUCH_END, handleTouchEnd);
+			Lib.current.stage.removeEventListener(TouchEvent.TOUCH_MOVE, handleTouchMove);
+		}
 		_touchesCache.clear();
 		FlxDestroyUtil.destroyArray(list);
 		FlxDestroyUtil.destroyArray(_inactiveTouches);

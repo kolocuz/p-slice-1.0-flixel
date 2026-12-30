@@ -309,6 +309,19 @@ class FlxGamepadManager implements IFlxInputManager
 		lastActive = null;
 		_gamepads = null;
 
+		#if FLX_JOYSTICK_API
+		if (FlxG.stage != null)
+		{
+			FlxG.stage.removeEventListener(JoystickEvent.AXIS_MOVE, handleAxisMove);
+			FlxG.stage.removeEventListener(JoystickEvent.BALL_MOVE, handleBallMove);
+			FlxG.stage.removeEventListener(JoystickEvent.BUTTON_DOWN, handleButtonDownEvent);
+			FlxG.stage.removeEventListener(JoystickEvent.BUTTON_UP, handleButtonUpEvent);
+			FlxG.stage.removeEventListener(JoystickEvent.HAT_MOVE, handleHatMove);
+			FlxG.stage.removeEventListener(JoystickEvent.DEVICE_REMOVED, handleDeviceRemoved);
+			FlxG.stage.removeEventListener(JoystickEvent.DEVICE_ADDED, handleDeviceAdded);
+		}
+		#end
+
 		#if FLX_GAMEINPUT_API
 		// not sure this is needed - can't imagine any use case where FlxGamepadManager would be destroyed
 		_gameInput.removeEventListener(GameInputEvent.DEVICE_ADDED, onDeviceAdded);

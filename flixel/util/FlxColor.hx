@@ -262,6 +262,8 @@ abstract FlxColor(Int) from Int from UInt to Int to UInt
 	public static function gradient(Color1:FlxColor, Color2:FlxColor, Steps:Int, ?Ease:EaseFunction):Array<FlxColor>
 	{
 		var output = new Array<FlxColor>();
+		if (Steps <= 0) return [];
+		if (Steps == 1) return [Color1];
 
 		if (Ease == null)
 		{

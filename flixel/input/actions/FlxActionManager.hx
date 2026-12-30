@@ -175,6 +175,13 @@ class FlxActionManager implements IFlxInputManager implements IFlxDestroyable
 
 	public function destroy():Void
 	{
+		FlxG.gamepads.deviceConnected.remove(onDeviceConnected);
+		#if FLX_GAMEPAD
+		FlxG.gamepads.deviceDisconnected.remove(onDeviceDisconnected);
+		#end
+		FlxSteamController.onControllerConnect = null;
+		FlxSteamController.onOriginUpdate = null;
+		FlxG.signals.preStateSwitch.remove(onStateSwitched);
 		sets = FlxDestroyUtil.destroyArray(sets);
 		register = FlxDestroyUtil.destroy(register);
 	}
