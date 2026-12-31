@@ -72,7 +72,7 @@ class FlxMath
 		{
 			mult *= 10;
 		}
-		return Math.fround(Value * mult) / mult;
+		return Math.round(Value * mult) / mult;
 	}
 
 	/**

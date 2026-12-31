@@ -106,10 +106,6 @@ class SwitchJoyconLeftMapping extends FlxTypedGamepadMapping<SwitchJoyconLeftID>
 				LEFT_ANALOG_STICK_FAKE_X;
 			else if (axisID == leftStick.y)
 				LEFT_ANALOG_STICK_FAKE_Y;
-			else if (axisID == rightStick.x)
-				RIGHT_ANALOG_STICK_FAKE_X;
-			else if (axisID == rightStick.y)
-				RIGHT_ANALOG_STICK_FAKE_Y;
 			else if (axisID == SwitchJoyconLeftID.SL)
 				LEFT_TRIGGER_FAKE;
 			else if (axisID == SwitchJoyconLeftID.SR)

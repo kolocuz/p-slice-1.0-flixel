@@ -119,13 +119,13 @@ class Transform extends Tool
 		final mouse = _brain.flixelPointer;
 		
 		var closest:Marker = null;
-		var closestDist = Marker.MOUSE_RADIUS;
+		var closestDist:Float = Marker.MOUSE_RADIUS;
 		for (marker in markers)
 		{
 			final dist = mouse.dist(marker.x, marker.y);
 			if (closestDist > dist)
 			{
-				closestDist - dist;
+				closestDist = dist;
 				closest = marker;
 			}
 		}
@@ -161,9 +161,12 @@ class Transform extends Tool
 				inline function int(num:Float) return Std.int(num);
 				function dec(num:Float, dec = 2)
 				{
-					final prefix = (num > 0 ? "" : "-") + (num < 1.0 ? "0" : "");
-					final digits = Std.string(int((num < 0 ? -num : num) * Math.pow(10, dec)));
-					return prefix + digits.substr(0, -dec) + "." + digits.substr(-dec, dec);
+					final negative = num < 0;
+					final absNum = negative ? -num : num;
+					var digits = Std.string(int(absNum * Math.pow(10, dec)));
+					while (digits.length < dec + 1)
+						digits = "0" + digits;
+					return (negative ? "-" : "") + digits.substr(0, digits.length - dec) + "." + digits.substr(-dec, dec);
 				}
 				
 				switch type

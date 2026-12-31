@@ -141,7 +141,7 @@ class FlxFlicker implements IFlxDestroyable
 		completionCallback = CompletionCallback;
 		progressCallback = ProgressCallback;
 		endVisibility = EndVisibility;
-		timer = new FlxTimer().start(interval, flickerProgress, Std.int(duration / interval));
+		timer = new FlxTimer().start(interval, flickerProgress, Std.int(Math.max(1, Std.int(duration / interval))));
 	}
 
 	/**

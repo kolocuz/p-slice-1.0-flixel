@@ -154,5 +154,24 @@ class VCR
 		}
 		FlxG.vcr.stepRequested = true;
 	}
+
+	public function destroy():Void
+	{
+		for (btn in [restartBtn, recordBtn, openBtn, playbackToggleBtn, stepBtn])
+		{
+			if (btn != null)
+			{
+				if (btn.parent != null)
+					btn.parent.removeChild(btn);
+				btn.destroy();
+			}
+		}
+		if (runtimeDisplay != null)
+		{
+			if (runtimeDisplay.parent != null)
+				runtimeDisplay.parent.removeChild(runtimeDisplay);
+			runtimeDisplay = null;
+		}
+	}
 }
 #end

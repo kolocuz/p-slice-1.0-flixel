@@ -600,6 +600,12 @@ class FlxQuadTree extends FlxRect
 	 */
 	public function execute():Bool
 	{
+		var savedObject = _object;
+		var savedProcessingCallback = _processingCallback;
+		var savedNotifyCallback = _notifyCallback;
+		var savedUseBothLists = _useBothLists;
+		var savedIterator = _iterator;
+
 		var overlapProcessed:Bool = false;
 
 		if (_headA.object != null)
@@ -641,6 +647,12 @@ class FlxQuadTree extends FlxRect
 		{
 			overlapProcessed = true;
 		}
+
+		_object = savedObject;
+		_processingCallback = savedProcessingCallback;
+		_notifyCallback = savedNotifyCallback;
+		_useBothLists = savedUseBothLists;
+		_iterator = savedIterator;
 
 		return overlapProcessed;
 	}

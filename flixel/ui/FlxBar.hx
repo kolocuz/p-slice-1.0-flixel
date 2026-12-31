@@ -721,6 +721,16 @@ class FlxBar extends FlxSprite
 				_fillHorizontal = false;
 		}
 
+		_filledBarPoint.x = 0;
+		_filledBarPoint.y = 0;
+		_filledBarRect.x = 0;
+		_filledBarRect.y = 0;
+		_filledBarRect.width = barWidth;
+		_filledBarRect.height = barHeight;
+		pxPerPercent = (_fillHorizontal) ? (barWidth / _maxPercent) : (barHeight / _maxPercent);
+		if (_emptyBar != null || frontFrames != null)
+			updateBar();
+
 		return fillDirection;
 	}
 
@@ -933,7 +943,7 @@ class FlxBar extends FlxSprite
 	{
 		if (newPct >= 0 && newPct <= _maxPercent)
 		{
-			value = pct * newPct;
+			value = min + pct * newPct;
 		}
 		return newPct;
 	}

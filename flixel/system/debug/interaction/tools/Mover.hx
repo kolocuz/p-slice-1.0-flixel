@@ -20,7 +20,7 @@ class Mover extends Tool
 	override public function init(brain:Interaction):Tool
 	{
 		super.init(brain);
-		_lastCursorPosition = new FlxPoint(brain.flixelPointer.x, brain.flixelPointer.x);
+		_lastCursorPosition = new FlxPoint(brain.flixelPointer.x, brain.flixelPointer.y);
 
 		_name = "Mover";
 		_shortcut = brain.macKeyboard ? "⌘" : "Ctrl";

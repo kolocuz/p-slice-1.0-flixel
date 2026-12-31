@@ -233,4 +233,16 @@ class CompletionList extends Sprite
 		setItems(filterItems(filter));
 		return this.filter = filter;
 	}
+
+	public function destroy():Void
+	{
+		removeChildren();
+		entries = null;
+		originalItems = null;
+		items = null;
+		scrollBar = null;
+		completed = null;
+		selectionChanged = null;
+		closed = null;
+	}
 }

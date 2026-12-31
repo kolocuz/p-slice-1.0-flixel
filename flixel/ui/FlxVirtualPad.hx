@@ -55,19 +55,19 @@ class FlxVirtualPad extends FlxSpriteContainer
 	
 	@:deprecated("buttonLeft is deprecated, use getButton(LEFT), instead")
 	public var buttonLeft(get, never):Null<FlxVirtualPadButton>;
-	inline function get_buttonLeft() return dPad.getButton(LEFT);
+	inline function get_buttonLeft() return dPad == null ? null : dPad.getButton(LEFT);
 	
 	@:deprecated("buttonUp is deprecated, use getButton(UP), instead")
 	public var buttonUp(get, never):Null<FlxVirtualPadButton>;
-	inline function get_buttonUp() return dPad.getButton(UP);
+	inline function get_buttonUp() return dPad == null ? null : dPad.getButton(UP);
 	
 	@:deprecated("buttonRight is deprecated, use getButton(RIGHT), instead")
 	public var buttonRight(get, never):Null<FlxVirtualPadButton>;
-	inline function get_buttonRight() return dPad.getButton(RIGHT);
+	inline function get_buttonRight() return dPad == null ? null : dPad.getButton(RIGHT);
 	
 	@:deprecated("buttonDown is deprecated, use getButton(DOWN), instead")
 	public var buttonDown(get, never):Null<FlxVirtualPadButton>;
-	inline function get_buttonDown() return dPad.getButton(DOWN);
+	inline function get_buttonDown() return dPad == null ? null : dPad.getButton(DOWN);
 	
 	/**
 	 * Create a gamepad which contains 4 directional buttons and 4 action buttons.

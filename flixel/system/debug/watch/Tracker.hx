@@ -117,7 +117,10 @@ class Tracker extends Watch
 				"followLerp",
 				"followLead",
 				"deadzone",
-				"bounds",
+				"minScrollX",
+				"maxScrollX",
+				"minScrollY",
+				"maxScrollY",
 				"zoom",
 				"alpha",
 				"angle"
@@ -140,9 +143,9 @@ class Tracker extends Watch
 				"progress"
 			]));
 
-			addProfile(new TrackerProfile(FlxAnimationController, ["frameIndex", "frameName", "name", "paused", "finished", "frames"]));
+			addProfile(new TrackerProfile(FlxAnimationController, ["frameIndex", "frameName", "name", "paused", "finished", "numFrames"]));
 
-			addProfile(new TrackerProfile(FlxTypedEmitter, ["emitting", "frequency", "bounce"], [FlxTypedGroup, FlxRect]));
+			addProfile(new TrackerProfile(FlxTypedEmitter, ["emitting", "frequency", "speed"], [FlxTypedGroup, FlxRect]));
 
 			// Inputs
 			#if FLX_MOUSE
@@ -167,15 +170,15 @@ class Tracker extends Watch
 				"pressed",
 				"justPressed",
 				"justReleased",
-				"isActive"
+				"pressure"
 			], [FlxBasePoint]));
 			#end
 			#if FLX_GAMEPAD
-			addProfile(new TrackerProfile(FlxGamepad, ["id", "deadZone", "hat", "ball", "dpadUp", "dpadDown", "dpadLeft", "dpadRight"]));
+			addProfile(new TrackerProfile(FlxGamepad, ["id", "name", "model", "connected", "deadZone", "hat", "ball", "pressed.length", "justPressed.length"]));
 			#end
 
 			#if FLX_POINTER_INPUT
-			addProfile(new TrackerProfile(FlxSwipe, ["ID", "startPosition", "endPosition", "distance", "angle", "duration"]));
+			addProfile(new TrackerProfile(FlxSwipe, ["ID", "startPosition", "endPosition", "distance", "degrees", "duration"]));
 			#end
 
 			addProfile(new TrackerProfile(DisplayObject, ["z", "scaleX", "scaleY", "mouseX", "mouseY", "rotationX", "rotationY", "visible"], [FlxRect]));

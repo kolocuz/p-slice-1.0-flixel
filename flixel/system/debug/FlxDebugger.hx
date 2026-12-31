@@ -217,6 +217,26 @@ class FlxDebugger extends openfl.display.Sprite
 			console.destroy();
 			console = null;
 		}
+		if (interaction != null)
+		{
+			if (contains(interaction))
+				removeChild(interaction);
+			interaction.destroy();
+			interaction = null;
+		}
+		if (vcr != null)
+		{
+			vcr.destroy();
+			vcr = null;
+		}
+		if (completionList != null)
+		{
+			if (contains(completionList))
+				removeChild(completionList);
+			completionList.destroy();
+			completionList = null;
+		}
+		FlxG.signals.preStateSwitch.remove(Tracker.onStateSwitch);
 
 		_windows = null;
 

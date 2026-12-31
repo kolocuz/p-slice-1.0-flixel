@@ -167,7 +167,7 @@ class CameraFrontEnd
 		
 		if (value && index == -1)
 			defaults.push(camera);
-		else if (!value)
+		else if (!value && index != -1)
 			defaults.splice(index, 1);
 	}
 

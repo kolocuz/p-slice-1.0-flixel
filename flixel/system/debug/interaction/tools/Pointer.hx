@@ -114,6 +114,8 @@ class Pointer extends Tool
 				for (item in items)
 				{
 					if (wasSelected(item))
+						selected.remove(item);
+					else
 						selected.add(item);
 				}
 			case ALL(items):

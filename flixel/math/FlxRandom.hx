@@ -80,7 +80,7 @@ class FlxRandom
 
 			if (Excludes == null)
 			{
-				return Math.floor(Min + generate() / MODULUS * (Max - Min + 1));
+				return Math.floor(Min + generate() / MODULUS * (Max - Min + 1.0));
 			}
 			else
 			{
@@ -88,7 +88,7 @@ class FlxRandom
 
 				do
 				{
-					result = Math.floor(Min + generate() / MODULUS * (Max - Min + 1));
+					result = Math.floor(Min + generate() / MODULUS * (Max - Min + 1.0));
 				}
 				while (Excludes.indexOf(result) >= 0);
 

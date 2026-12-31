@@ -44,7 +44,7 @@ class FlxInputTextManager extends FlxBasic
 		#elseif (js && html5)
 		final userAgent = js.Browser.navigator.userAgent.toUpperCase();
 		final platform = js.Browser.navigator.platform.toUpperCase();
-		_mac = userAgent.indexOf("APPLEWEBKIT") != -1 || platform.indexOf("MAC") != -1;
+		_mac = platform.indexOf("MAC") != -1 || (userAgent.indexOf("APPLEWEBKIT") != -1 && userAgent.indexOf("MOBILE") != -1);
 		#end
 		
 		super();

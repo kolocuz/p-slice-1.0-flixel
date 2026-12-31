@@ -292,6 +292,9 @@ class FlxInputText extends FlxText implements IFlxInputText
 	 * Timer for the text field to scroll vertically when dragging over it.
 	 */
 	var _scrollVCounter:Float = 0;
+	var _lineYCache:Array<Float> = null;
+	var _lineYCacheText:String = null;
+	var _lineYCacheWidth:Float = -1;
 	#if FLX_MOUSE
 	/**
 	 * Indicates whether the mouse is pressing down on this text field.
@@ -850,12 +853,23 @@ class FlxInputText extends FlxText implements IFlxInputText
 	 */
 	function getLineY(line:Int):Float
 	{
-		var scrollY = 0.0;
-		for (i in 0...line)
+		if (_lineYCache == null || _lineYCacheText != textField.text || _lineYCacheWidth != textField.width)
 		{
-			scrollY += textField.getLineMetrics(i).height;
+			_lineYCacheText = textField.text;
+			_lineYCacheWidth = textField.width;
+			_lineYCache = [];
+			var y = 0.0;
+			final numLines = textField.numLines;
+			for (i in 0...numLines)
+			{
+				_lineYCache[i] = y;
+				y += textField.getLineMetrics(i).height;
+			}
+			_lineYCache[numLines] = y;
 		}
-		return scrollY;
+		if (line <= 0)
+			return 0.0;
+		return line < _lineYCache.length ? _lineYCache[line] : _lineYCache[_lineYCache.length - 1];
 	}
 
 	/**
@@ -1641,6 +1655,7 @@ class FlxInputText extends FlxText implements IFlxInputText
 		{
 			onScrollChange.dispatch(scrollH, scrollV);
 		}
+		relativePos.put();
 	}
 	
 	/**

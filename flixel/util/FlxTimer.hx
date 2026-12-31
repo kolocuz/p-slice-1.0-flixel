@@ -208,6 +208,12 @@ class FlxTimer implements IFlxDestroyable
 	{
 		_timeCounter += elapsed;
 
+		if (time == 0)
+		{
+			finished = true;
+			return;
+		}
+
 		while ((_timeCounter >= time) && active && !finished)
 		{
 			_timeCounter -= time;

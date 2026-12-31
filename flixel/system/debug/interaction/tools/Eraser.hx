@@ -72,8 +72,9 @@ class Eraser extends Tool
 			if (member == null)
 				continue;
 
-			if ((member is FlxTypedGroup))
-				removeFromMemory(item, cast member);
+			final group:FlxTypedGroup<FlxBasic> = cast Reflect.callMethod(FlxTypedGroup, Reflect.field(FlxTypedGroup, "resolveGroup"), [member]);
+			if (group != null)
+				removeFromMemory(item, group);
 			else if (member == item)
 				parentGroup.remove(member);
 		}

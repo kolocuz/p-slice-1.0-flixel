@@ -245,10 +245,13 @@ class WiiRemoteMapping extends FlxTypedGamepadMapping<WiiRemoteID>
 				return WiiRemoteID.REMOTE_DPAD_Y;
 		}
 
-		if (axisID == rightStick.x)
-			return RIGHT_ANALOG_STICK_FAKE_X;
-		else if (axisID == rightStick.y)
-			return RIGHT_ANALOG_STICK_FAKE_Y;
+		if (rightStick != null)
+		{
+			if (axisID == rightStick.x)
+				return RIGHT_ANALOG_STICK_FAKE_X;
+			else if (axisID == rightStick.y)
+				return RIGHT_ANALOG_STICK_FAKE_Y;
+		}
 
 		return axisID;
 	}

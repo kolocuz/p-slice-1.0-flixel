@@ -343,11 +343,24 @@ class BitmapFrontEnd
 
 	#if FLX_OPENGL_AVAILABLE
 	static var _maxTextureSize = -1;
+	static var _maxTextureSizeAttempts = 0;
 	function get_maxTextureSize():Int
 	{
-		if (_maxTextureSize < 0 && FlxG.stage.window.context.attributes.hardware)
-			_maxTextureSize = cast GL.getParameter(GL.MAX_TEXTURE_SIZE);
-		
+		if (_maxTextureSize < 1024 && _maxTextureSizeAttempts < 10)
+		{
+			_maxTextureSizeAttempts++;
+			try
+			{
+				if (FlxG.stage != null && FlxG.stage.window != null && FlxG.stage.window.context != null
+					&& FlxG.stage.window.context.attributes != null && FlxG.stage.window.context.attributes.hardware)
+				{
+					final size:Int = cast GL.getParameter(GL.MAX_TEXTURE_SIZE);
+					if (size >= 1024)
+						_maxTextureSize = size;
+				}
+			}
+			catch (e:Dynamic) {}
+		}
 		return _maxTextureSize;
 	}
 	#end

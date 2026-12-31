@@ -1716,7 +1716,7 @@ abstract FlxReadOnlyPoint(FlxPoint) from FlxPoint
 	inline function negate():FlxReadOnlyPoint return this.negate();
 	inline function truncate(max):FlxReadOnlyPoint return this.truncate(max);
 	inline function bounce(normal, coeff = 1.0):FlxReadOnlyPoint return this.bounce(normal, coeff);
-	inline function bounceWithFriction(normal, coeff = 1.0, friction = 0.0):FlxReadOnlyPoint return this.bounce(normal, coeff);
+	inline function bounceWithFriction(normal, coeff = 1.0, friction = 0.0):FlxReadOnlyPoint return this.bounceWithFriction(normal, coeff, friction);
 }
 
 /**
@@ -1741,7 +1741,7 @@ class FlxCallbackPoint extends FlxBasePoint
 		super();
 
 		_setXCallback = setXCallback;
-		_setYCallback = setXYCallback;
+		_setYCallback = setYCallback;
 		_setXYCallback = setXYCallback;
 
 		if (_setXCallback != null)

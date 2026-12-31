@@ -118,6 +118,8 @@ class FlxTypedBasePath<TTarget:FlxBasic> extends FlxBasic implements IFlxDestroy
 		FlxDestroyUtil.putArray(nodes);
 		nodes = null;
 		onEndReached.removeAll();
+		onNodeReached.removeAll();
+		onFinish.removeAll();
 	}
 	
 	/**

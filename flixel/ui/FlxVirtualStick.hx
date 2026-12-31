@@ -91,6 +91,11 @@ class FlxVirtualStick extends FlxSpriteContainer
 	{
 		super.destroy();
 		
+		FlxG.watch.removeFunction("stick.state");
+		FlxG.watch.removeFunction("base.x|y");
+		FlxG.watch.removeFunction("thumb.x|y");
+		(cast value : FlxPoint).put();
+
 		thumb.destroy();
 		base.destroy();
 		

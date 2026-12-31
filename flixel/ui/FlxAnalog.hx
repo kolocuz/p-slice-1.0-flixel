@@ -120,7 +120,6 @@ class FlxAnalog extends FlxSpriteContainer
 
 		_analogs.push(this);
 
-		_point = FlxPoint.get();
 
 		createBase(BaseGraphic);
 		createThumb(ThumbGraphic);

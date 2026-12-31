@@ -29,7 +29,7 @@ class PSVitaMapping extends FlxTypedGamepadMapping<PSVitaID>
 			case PSVitaID.DPAD_LEFT: DPAD_LEFT;
 			case PSVitaID.DPAD_RIGHT: DPAD_RIGHT;
 			case id if (id == leftStick.rawUp): LEFT_STICK_DIGITAL_UP;
-			case id if (id == leftStick.rawDown): LEFT_STICK_DIGITAL_UP;
+			case id if (id == leftStick.rawDown): LEFT_STICK_DIGITAL_DOWN;
 			case id if (id == leftStick.rawLeft): LEFT_STICK_DIGITAL_LEFT;
 			case id if (id == leftStick.rawRight): LEFT_STICK_DIGITAL_RIGHT;
 			case id if (id == rightStick.rawUp): RIGHT_STICK_DIGITAL_UP;

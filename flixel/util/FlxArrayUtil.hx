@@ -143,7 +143,7 @@ class FlxArrayUtil
 			{
 				var thing:T = array.pop();
 				if ((thing is Array))
-					clearArray(array, recursive);
+					clearArray(cast thing, recursive);
 			}
 		}
 		else

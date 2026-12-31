@@ -276,7 +276,7 @@ class AssetFrontEnd
 		#else
 		
 		if (useOpenflAssets(id))
-			Assets.isLocal(id, type.toOpenFlType(), useCache);
+			return Assets.isLocal(id, type.toOpenFlType(), useCache);
 		
 		return true;
 		#end

@@ -57,9 +57,14 @@ class Console extends Window
 	 */
 	var input:TextField;
 
+	#if (hscript && !flash)
+	var _onStageKeyDown:KeyboardEvent->Void;
+	#end
 	#if sys
 	var inputMouseDown:Bool = false;
 	var stageMouseDown:Bool = false;
+	var _onInputMouseDown:MouseEvent->Void;
+	var _onStageMouseDown:MouseEvent->Void;
 	#end
 
 	public var history:ConsoleHistory;
@@ -114,23 +119,26 @@ class Console extends Window
 
 		#if !flash
 		// openfl/openfl#1856
-		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, function(e:KeyboardEvent)
+		_onStageKeyDown = function(e:KeyboardEvent)
 		{
 			if (FlxG.debugger.visible && FlxG.game.debugger.console.visible && e.keyCode == Keyboard.TAB)
 				FlxG.stage.focus = input;
-		});
+		};
+		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, _onStageKeyDown);
 		#end
 		#end
 
 		#if sys // workaround for broken TextField focus on native
-		input.addEventListener(MouseEvent.MOUSE_DOWN, function(_)
+		_onInputMouseDown = function(_)
 		{
 			inputMouseDown = true;
-		});
-		FlxG.stage.addEventListener(MouseEvent.MOUSE_DOWN, function(_)
+		};
+		input.addEventListener(MouseEvent.MOUSE_DOWN, _onInputMouseDown);
+		_onStageMouseDown = function(_)
 		{
 			stageMouseDown = true;
-		});
+		};
+		FlxG.stage.addEventListener(MouseEvent.MOUSE_DOWN, _onStageMouseDown);
 		#end
 	}
 
@@ -433,6 +441,19 @@ class Console extends Window
 		input.removeEventListener(FocusEvent.FOCUS_IN, onFocus);
 		input.removeEventListener(FocusEvent.FOCUS_OUT, onFocusLost);
 		input.removeEventListener(KeyboardEvent.KEY_DOWN, onKeyDown);
+		#if !flash
+		if (FlxG.stage != null && _onStageKeyDown != null)
+			FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN, _onStageKeyDown);
+		_onStageKeyDown = null;
+		#end
+		#end
+		#if sys
+		if (input != null && _onInputMouseDown != null)
+			input.removeEventListener(MouseEvent.MOUSE_DOWN, _onInputMouseDown);
+		if (FlxG.stage != null && _onStageMouseDown != null)
+			FlxG.stage.removeEventListener(MouseEvent.MOUSE_DOWN, _onStageMouseDown);
+		_onInputMouseDown = null;
+		_onStageMouseDown = null;
 		#end
 
 		if (input != null)

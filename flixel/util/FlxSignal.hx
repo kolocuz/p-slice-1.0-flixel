@@ -107,6 +107,7 @@ private class FlxBaseSignal<T> implements IFlxSignal<T>
 	var handlers:Array<FlxSignalHandler<T>>;
 	var pendingRemove:Array<FlxSignalHandler<T>>;
 	var processingListeners:Bool = false;
+	var destroyPending:Bool = false;
 
 	public function new()
 	{
@@ -163,6 +164,11 @@ private class FlxBaseSignal<T> implements IFlxSignal<T>
 
 	public function destroy():Void
 	{
+		if (processingListeners)
+		{
+			destroyPending = true;
+			return;
+		}
 		removeAll();
 		handlers = null;
 		pendingRemove = null;
@@ -302,7 +308,14 @@ private class Macro
 
 			processingListeners = false;
 
-			if (pendingRemove != null)
+			if (destroyPending)
+			{
+				destroyPending = false;
+				removeAll();
+				handlers = null;
+				pendingRemove = null;
+			}
+			else if (pendingRemove != null)
 			{
 				for (handler in pendingRemove)
 				{

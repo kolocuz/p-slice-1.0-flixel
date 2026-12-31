@@ -384,15 +384,20 @@ class FlxAssets
 		return FlxG.assets.getSoundUnsafe(id, useCache);
 	}
 
+	static var _virtualInputFrames:FlxAtlasFrames = null;
+
 	public static function getVirtualInputFrames():FlxAtlasFrames
 	{
+		if (_virtualInputFrames != null)
+			return _virtualInputFrames;
 		var bitmapData = new GraphicVirtualInput(0, 0);
 		#if html5 // dirty hack for openfl/openfl#682
 		Reflect.setProperty(bitmapData, "width", 399);
 		Reflect.setProperty(bitmapData, "height", 183);
 		#end
 		var graphic:FlxGraphic = FlxGraphic.fromBitmapData(bitmapData);
-		return FlxAtlasFrames.fromSpriteSheetPacker(graphic, Std.string(new VirtualInputData()));
+		_virtualInputFrames = FlxAtlasFrames.fromSpriteSheetPacker(graphic, Std.string(new VirtualInputData()));
+		return _virtualInputFrames;
 	}
 	#end
 }

@@ -75,7 +75,7 @@ class FlxRangeBounds<T>
 	{
 		return FlxStringUtil.getDebugString([
 			LabelValuePair.weak("start.min", start.min),
-			LabelValuePair.weak("start.max", start.min),
+			LabelValuePair.weak("start.max", start.max),
 			LabelValuePair.weak("end.min", end.min),
 			LabelValuePair.weak("end.max", end.max)
 		]);

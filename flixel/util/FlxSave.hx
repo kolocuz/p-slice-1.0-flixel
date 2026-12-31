@@ -491,16 +491,20 @@ private class FlxSharedObject extends SharedObject
 		if (localPath == null)
 			localPath = "";
 		
-		var id = localPath + "/" + name;
+		if (~/(?:^|\/)\.\.(?:\/|$)/.match(localPath))
+			return FAILURE(INVALID_PATH(localPath, "\"..\" not allowed in localPath"));
+
+		final defaultPath = localPath == "" ? getDefaultLocalPath() : localPath;
+		if (~/(?:^|\/)\.\.(?:\/|$)/.match(defaultPath))
+			return FAILURE(INVALID_PATH(defaultPath, "\"..\" not allowed in localPath"));
+
+		final id = defaultPath + "/" + name;
 		
 		init();
 		
 		if (!all.exists(id))
 		{
 			var encodedData = null;
-			
-			if (~/(?:^|\/)\.\.\//.match(localPath))
-				return FAILURE(INVALID_PATH(localPath, "../ not allowed in localPath"));
 			
 			try
 			{
@@ -512,7 +516,7 @@ private class FlxSharedObject extends SharedObject
 			}
 			
 			if (localPath == "")
-				localPath = getDefaultLocalPath();
+				localPath = defaultPath;
 			
 			final sharedObject = new FlxSharedObject();
 			sharedObject.data = {};

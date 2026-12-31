@@ -254,6 +254,12 @@ class FlxSound extends FlxBasic
 		if (group != null)
 			group.remove(this);
 		
+		if (fadeTween != null)
+		{
+			fadeTween.cancel();
+			fadeTween = null;
+		}
+
 		_transform = null;
 		exists = false;
 		active = false;

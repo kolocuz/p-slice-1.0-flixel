@@ -91,7 +91,7 @@ class FlxPointer
 	public function getGamePosition(?result:FlxPoint):FlxPoint
 	{
 		if (result == null)
-			return FlxPoint.get();
+			return FlxPoint.get(Std.int(_rawX), Std.int(_rawY));
 		
 		return result.set(Std.int(_rawX), Std.int(_rawY));
 	}

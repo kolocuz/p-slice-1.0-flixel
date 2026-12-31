@@ -185,9 +185,24 @@ class Stats extends Window
 
 		if (memoryGraph != null)
 		{
+			memoryGraph.destroy();
 			removeChild(memoryGraph);
 		}
 		memoryGraph = null;
+
+		if (updateTimeGraph != null)
+		{
+			updateTimeGraph.destroy();
+			removeChild(updateTimeGraph);
+		}
+		updateTimeGraph = null;
+
+		if (drawTimeGraph != null)
+		{
+			drawTimeGraph.destroy();
+			removeChild(drawTimeGraph);
+		}
+		drawTimeGraph = null;
 
 		if (_leftTextField != null)
 		{
@@ -249,6 +264,7 @@ class Stats extends Window
 				updateTime += _update[i];
 			}
 
+			activeCount = 0;
 			for (i in 0..._activeObjectMarker)
 			{
 				activeCount += _activeObject[i];
@@ -261,6 +277,7 @@ class Stats extends Window
 				drawTime += _draw[i];
 			}
 
+			visibleCount = 0;
 			for (i in 0..._visibleObjectMarker)
 			{
 				visibleCount += _visibleObject[i];
@@ -269,6 +286,7 @@ class Stats extends Window
 
 			if (FlxG.renderTile)
 			{
+				drawCallsCount = 0;
 				for (i in 0..._drawCallsMarker)
 				{
 					drawCallsCount += _drawCalls[i];

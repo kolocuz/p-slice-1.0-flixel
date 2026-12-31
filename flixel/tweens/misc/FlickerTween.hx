@@ -157,7 +157,8 @@ class FlickerTween extends FlxTween
 	{
 		super.onEnd();
 		
-		basic.visible = endVisibility;
+		if (basic != null)
+			basic.visible = endVisibility;
 	}
 	
 	override function isTweenOf(object:Dynamic, ?field:String):Bool

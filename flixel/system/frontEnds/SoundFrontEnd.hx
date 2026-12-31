@@ -250,6 +250,8 @@ class SoundFrontEnd
 		if ((embeddedSound is String))
 		{
 			embeddedSound = cache(embeddedSound);
+			if (embeddedSound == null)
+				return null;
 		}
 		var sound = list.recycle(FlxSound).loadEmbedded(embeddedSound, looped, autoDestroy, onComplete);
 		return loadHelper(sound, volume, group, true);

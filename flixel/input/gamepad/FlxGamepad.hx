@@ -238,7 +238,7 @@ class FlxGamepad implements IFlxDestroyable
 			if (button != null)
 			{
 				// TODO: account for circular deadzone if an analog stick input is detected?
-				var value = applyAxisFlip(Math.abs(axis[i]), i);
+				var value = Math.abs(applyAxisFlip(axis[i], i));
 				if (value > deadZone)
 				{
 					button.press();
@@ -679,7 +679,7 @@ class FlxGamepad implements IFlxDestroyable
 
 		for (i in 0...numAxis)
 		{
-			if (axis[0] != 0)
+			if (axis[i] != 0)
 			{
 				return true;
 			}

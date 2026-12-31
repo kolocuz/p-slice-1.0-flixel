@@ -48,6 +48,10 @@ class VarTween extends FlxTween
 		// Leave properties alone until delay is over
 		if (_secondsSinceStart < delay)
 			super.update(elapsed);
+		else if (_propertyInfos.length == 0)
+		{
+			super.update(elapsed);
+		}
 		else
 		{
 			// Wait until the delay is done to set the starting values of tweens

@@ -612,7 +612,7 @@ class FlxTypedButton<T:FlxSprite> extends FlxSprite implements IFlxInput
 
 	function set_label(Value:T):T
 	{
-		if (Value != null)
+		if (Value != null && Value.scrollFactor != scrollFactor)
 		{
 			// use the same FlxPoint object for both
 			Value.scrollFactor.put();

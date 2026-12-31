@@ -331,7 +331,10 @@ class FlxTypedPathfinder<Tilemap:FlxBaseTilemap<FlxObject>, Data:FlxTypedPathfin
 			for (neighbor in neighbors)
 			{
 				if (isTileSolved(data, neighbor))
+				{
 					data.excluded.push(neighbor);
+					data._excludedFlags[neighbor] = true;
+				}
 			}
 
 			// check if we're done
@@ -552,6 +555,8 @@ class FlxTypedPathfinderData<Tilemap:FlxBaseTilemap<FlxObject>>
 	/** Every index has the tileIndex that reached it first while computing the path */
 	public var excluded(default, null):Array<Int>;
 
+	var _excludedFlags:Array<Bool>;
+
 	/** Whether a path from startIndex to endIndex was found */
 	public var foundEnd(default, null):Bool;
 
@@ -576,6 +581,8 @@ class FlxTypedPathfinderData<Tilemap:FlxBaseTilemap<FlxObject>>
 		moves = [ for (i in 0...map.totalTiles) -1 ];
 		
 		excluded = [startIndex];
+		_excludedFlags = [ for (i in 0...map.totalTiles) false ];
+		_excludedFlags[startIndex] = true;
 		
 		this.startIndex = startIndex;
 		this.endIndex = endIndex;
@@ -629,6 +636,7 @@ class FlxTypedPathfinderData<Tilemap:FlxBaseTilemap<FlxObject>>
 		distances = null;
 		moves = null;
 		excluded = null;
+		_excludedFlags = null;
 	}
 
 	// --- --- helpers --- ---
@@ -639,7 +647,7 @@ class FlxTypedPathfinderData<Tilemap:FlxBaseTilemap<FlxObject>>
 	 */
 	inline function isExcluded(index:Int)
 	{
-		return excluded.contains(index);
+		return index >= 0 && index < _excludedFlags.length && _excludedFlags[index];
 	}
 
 	/**

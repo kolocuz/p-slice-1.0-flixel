@@ -250,10 +250,10 @@ class FlxReplay
 	 */
 	public function getDuration()
 	{
-		if (_frames != null)
+		if (_frames != null && frameCount > 0)
 		{
 			// Add 1 to the last frame index, because they are zero-based
-			return _frames[_frames.length - 1].frame + 1;
+			return _frames[frameCount - 1].frame + 1;
 		}
 		
 		return 0;
